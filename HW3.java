@@ -6,8 +6,11 @@ import java.io.FileOutputStream;
 import java.io.FileReader;
 import java.io.IOException;
 import java.io.PrintStream;
+import java.util.ArrayDeque;
+import java.util.Deque;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.NoSuchElementException;
 import java.util.Properties;
 
 import edu.monmouth.owner.Owner;
@@ -82,6 +85,34 @@ public class HW3 {
 			System.out.println("remove(" + absent + ") -> " + ownerVehicles.remove(absent));
 		} catch (OwnerException e) {
 			System.err.println("Could not create Owner: " + e.getMessage());
+		}
+
+		System.out.println();
+		System.out.println("Assignment 3 - Part 2");
+
+		// ArrayDeque built with the default constructor, used as a stack.
+		// Program to the interface: declared as a Deque.
+		Deque<Owner> ownerStack = new ArrayDeque<>();
+
+		// Push each owner (key) from the HashMap onto the stack
+		System.out.println();
+		System.out.println("===== Pushing owners onto the stack =====");
+		for (Map.Entry<Owner, Vehicle> entry : ownerVehicles.entrySet()) {
+			ownerStack.push(entry.getKey());
+			System.out.println("  pushed: " + entry.getKey());
+		}
+
+		// Pop and print each owner until the stack is empty.
+		// pop() throws NoSuchElementException once the stack is empty.
+		System.out.println();
+		System.out.println("===== Popping owners from the stack =====");
+		try {
+			while (true) {
+				Owner owner = ownerStack.pop();
+				System.out.println("  popped: " + owner);
+			}
+		} catch (NoSuchElementException e) {
+			System.out.println("Stack is empty");
 		}
 	}
 
